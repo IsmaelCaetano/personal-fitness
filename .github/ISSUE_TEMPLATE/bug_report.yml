@@ -1,0 +1,23 @@
+name: Bug report
+description: Reproduce a concrete failure using synthetic data
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction
+      description: Include exact commands, versions and fictional inputs. No credentials or private logs.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and test boundaries
+      description: OS, runtime, commit and whether providers/database/Orca are real or simulated.
+    validations:
+      required: true

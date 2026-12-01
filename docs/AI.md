@@ -10,7 +10,7 @@ Quota: `FREE_AI_WORKOUT_GENERATIONS_PER_MONTH = 2` em `lib/fitness/ai-quota.ts`;
 
 ## OCR e importação
 
-`app/api/ai/ocr/route.ts` exige Auth, origem, tipo/tamanho de imagem e limite de 12/h. Recebe JPG/PNG/WEBP/HEIC até 8 MB, processa em memória, devolve texto editável; `lib/fitness/import.ts` transforma descrição/JSON em prévia revisável, inclusive treinos no mesmo dia e cargas por série. Foto não é armazenada pelo aplicativo.
+`app/api/ai/ocr/route.ts` exige Auth, origem, tipo/tamanho de imagem e limite de 12/h. Aceita JPG/PNG/WEBP/HEIC/HEIF com no máximo 2.800.000 bytes decodificados, campo de imagem até 3.700.000 caracteres e corpo JSON até 3.800.000 caracteres. Processa em memória e devolve texto editável; `lib/fitness/import.ts` transforma descrição/JSON em prévia revisável, inclusive treinos no mesmo dia e cargas por série. Foto não é armazenada pelo aplicativo.
 
 ## Coach e substituições
 
