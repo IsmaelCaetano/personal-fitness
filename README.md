@@ -1,66 +1,53 @@
 # Personal Fitness
 
-Plataforma de treinos individuais e acompanhamento por personal trainer, com histórico de execução e planejamento assistido por IA.
+[Português](README.pt-BR.md) · [Architecture](docs/ARCHITECTURE_EN.md) · [API reference](docs/API.md) · [Contributing](CONTRIBUTING.md)
 
-## O que é
+Workout planning, execution history and trainer–student management with reviewable AI-assisted drafts.
 
-Organiza musculação, corrida e treinos híbridos; permite criar ou importar fichas, executar sessões, registrar cargas e acompanhar histórico e progresso. Personal trainers podem pré-cadastrar alunos, prescrever rotinas, receber feedback, acompanhar aderência e controlar pagamentos administrativamente. Há geração de planos revisáveis por IA, transcrição de fichas por imagem, substituições equivalentes e exportação de treinos em PDF. Pagamentos não são processados no aplicativo.
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.5-black)](package.json)
+[![React](https://img.shields.io/badge/React-19.2.6-blue)](package.json)
 
-## Stack
+## Product
 
-Next.js 16, React 19, TypeScript, Tailwind CSS, Zod, Supabase Auth/Postgres com RLS, Vercel, Gemini server-side, jsPDF e pnpm.
+Individuals create or import routines, log sets and loads, track progress and export workouts as PDFs. Trainers invite students, prescribe routines, review adherence and feedback, and record administrative payment status. The app does **not** process payments.
 
-## Arquitetura resumida
+Gemini generates draft plans and transcribes workout images on the server. Output is validated and reviewed before a person saves it. Exercise substitutions and coaching tips use deterministic rules. New accounts start empty.
 
-Navegador → Next.js → rotas API → Supabase/Postgres. A IA é chamada apenas pelas rotas no servidor: navegador → API → Gemini. A fila local reconcilia gravações por versão; prescrições e vínculos de aluno ficam em tabelas relacionais. Consulte [arquitetura](docs/ARCHITECTURE.md).
+Public site: [personal-fitness-omega.vercel.app](https://personal-fitness-omega.vercel.app/). The unauthenticated login page was inspected on 2026-12-01. Authenticated production flows are not certified by that inspection.
 
-## Começar localmente
+## Local development
 
-Pré-requisitos: Node.js >=22.13, pnpm 11.25 e projeto Supabase configurado. Copie `.env.example` para `.env.local` e preencha `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY` e, para links de convite locais, `APP_ORIGIN`. Nunca versionar valores secretos.
+Requires Node.js >=22.13, pnpm 11.25.0 and a **separate development Supabase project**. Gemini is optional for manual planning; generation/OCR need a private key.
 
 ```bash
-pnpm install
+git clone https://github.com/IsmaelCaetano/personal-fitness.git
+cd personal-fitness
+corepack enable
+corepack prepare pnpm@11.25.0 --activate
+pnpm install --frozen-lockfile
+cp .env.example .env.local
+# Fill development values, then initialize a NEW development DB per docs/DATABASE.md.
 pnpm dev
 ```
 
-Para banco novo, consulte [o guia de banco](docs/DATABASE.md) antes de executar `supabase/schema.sql`; para banco existente, aplique somente migrações pendentes em ordem. O ambiente de produção recebeu as migrações até `202609240008`; confira a situação antes de reaplicar.
+`NEXT_PUBLIC_SUPABASE_URL` and the publishable key identify the development project. Keep `SUPABASE_SERVICE_ROLE_KEY` and `GEMINI_API_KEY` server-only. Set `APP_ORIGIN=http://localhost:3000` for local invitations. Never reuse production credentials for a demo.
 
-## Comandos
+[Database setup](docs/DATABASE.md): on a new development database use the consolidated schema once; on an existing database inspect and apply only pending migrations. Never run every migration after the consolidated schema. Historical production migration state in old docs is a prior report, not a live verification.
 
-| Comando | Finalidade |
-|---|---|
-| `pnpm dev` | Servidor local |
-| `pnpm test` | Testes automatizados |
-| `pnpm typecheck` | Tipagem |
-| `pnpm lint` | ESLint |
-| `pnpm build` | Build de produção |
-| `pnpm check` | Gate completo, inclusive build e segredos |
+## Verification
 
-## Banco
+```bash
+pnpm check
+```
 
-`supabase/schema.sql` reproduz o estado final em banco novo; `supabase/migrations/` contém alterações incrementais para bancos existentes. [Banco e RLS](docs/DATABASE.md).
+This runs the repository secret-pattern gate, typecheck, lint, automated tests and production build. No database, email or Gemini service is contacted by the unit suite. [Test boundaries and synthetic demo](docs/DEMO.md).
 
-## IA
+## Architecture and limitations
 
-Gemini gera programas e transcreve fotos mediante validação e revisão humana; o coach e as substituições são determinísticos. A quota mensal de geração é aplicada no servidor. [Detalhes da IA](docs/AI.md).
+Next.js 16 / React 19 / TypeScript / Tailwind / Zod / Supabase Auth + Postgres RLS / Gemini / jsPDF. Versioned CAS writes and per-tab queues protect local edits; database policies and API checks enforce ownership.
 
-## Segurança
+Remaining work includes authenticated RLS isolation tests, email invitation delivery, real Gemini/quota tests, multi-device recovery and dependency remediation (see [Security](SECURITY.md)). A passing local build does not prove production correctness. Existing UI and detailed operational docs are in Brazilian Portuguese.
 
-Identidade via Supabase Auth, autorização no servidor e RLS, entradas validadas e segredos privados. [Modelo de ameaças e pendências](SECURITY.md).
+[Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Database](docs/DATABASE.md) · [AI](docs/AI.md) · [Security](SECURITY.md) · [Third-party notices](docs/PROVENANCE.md)
 
-## Documentação
-
-| Arquivo | Para que serve |
-|---|---|
-| [AGENTS.md](AGENTS.md) | Regras operacionais e gates para colaboradores |
-| [SPEC.md](SPEC.md) | Contrato de produto e critérios verificáveis |
-| [TASKS.md](TASKS.md) | Estado e próximas verificações |
-| [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md) | Entrada compacta para nova sessão |
-| [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) | Estado técnico e invariantes do produto |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Fluxos e módulos reais |
-| [docs/DATABASE.md](docs/DATABASE.md) | Modelo, migrações e acesso aos dados |
-| [docs/AI.md](docs/AI.md) | Provedor, validação, quota e fallback |
-| [docs/RUNBOOK.md](docs/RUNBOOK.md) | Operação, deploy e diagnóstico |
-| [docs/IMPLEMENTATION_LOG.md](docs/IMPLEMENTATION_LOG.md) | Histórico de lotes e commits |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Decisões arquiteturais e consequências |
-| [SECURITY.md](SECURITY.md) | Controles, ameaças e riscos remanescentes |
+Original application work is available under the [MIT License](LICENSE), added with the owner's approval. Existing vendor notices and third-party license terms remain intact; see [provenance](docs/PROVENANCE.md).

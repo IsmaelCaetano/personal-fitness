@@ -4,7 +4,7 @@ set -euo pipefail
 mode="${1:-full}"
 
 echo "→ segredos e regras do projeto"
-if rg -n --hidden -g '!node_modules/**' -g '!.git/**' -g '!.next/**' -g '!dist/**' -g '!pnpm-lock.yaml' '(AIza[0-9A-Za-z_-]{30,}|sk-[0-9A-Za-z_-]{20,}|sb_secret_[0-9A-Za-z_-]+)' .; then
+if rg -l --hidden -g '!node_modules/**' -g '!.git/**' -g '!.next/**' -g '!dist/**' -g '!pnpm-lock.yaml' '(AIza[0-9A-Za-z_-]{30,}|sk-[0-9A-Za-z_-]{20,}|sb_secret_[0-9A-Za-z_-]+)' .; then
   echo "✗ possível segredo encontrado; remova-o e use variável de ambiente" >&2
   exit 1
 fi

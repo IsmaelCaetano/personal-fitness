@@ -26,6 +26,8 @@ Estado em 2026-09-24. [SPEC.md](SPEC.md) define comportamento; [docs/PROJECT_CON
 
 ## Feito
 
+- [x] **Preparação pública local — 2026-12-01** · documentação bilíngue, API/arquitetura em inglês, templates e CI propostos; regressões Gemini com fetch simulado; Next.js 16.4.5 e jsPDF 4.2.1. Sem push/deploy/migração; licenciamento e testes autenticados continuam pendentes. Consultar CHANGELOG.md e ROADMAP.md.
+
 - [x] **Dados reais e importação** · contas vazias, onboarding individual, importação texto/JSON/foto, semana com sessões no mesmo dia e cargas por série (`33ddc4a`, `e5af33b`).
 - [x] **Lote 1 — concorrência no código** · fila por aba e CAS com regressões (`859b424`, `858e2f6`, `41163fb`); migration `202609230001` aplicada.
 - [x] **Lote 2 — quota no código** · duas gerações/mês UTC, reserva/ID atômicos (`f5ba8a9`); migration `202609240001` aplicada.

@@ -1,0 +1,15 @@
+name: Feature proposal
+description: Explain a real problem and a verifiable outcome
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and who encounters it
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Proposed outcome, alternatives and acceptance evidence
+    validations:
+      required: true

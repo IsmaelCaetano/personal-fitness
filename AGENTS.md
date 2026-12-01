@@ -5,7 +5,7 @@ Antes de modificar código, leia `docs/PROJECT_CONTEXT.md`. Em seguida consulte 
 ## Stack
 
 - Node.js `>=22.13.0`
-- Next.js `16.3.4`, React `19.2.6`, TypeScript `5.9.3`
+- Next.js `16.4.5`, React `19.2.6`, TypeScript `5.9.3`
 - Supabase JS `2.116.0`, Auth SSR `0.12.7`, Postgres com RLS
 - Zod `3.25.76`
 - pnpm `11.25.0`

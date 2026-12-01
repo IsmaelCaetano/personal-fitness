@@ -1,5 +1,11 @@
 # Segurança do Personal Fitness
 
+## Reporting a vulnerability / Relatar vulnerabilidade
+
+Use GitHub **Security → Report a vulnerability** if private reporting is enabled. Otherwise request a private contact in an issue without exploit details or personal data. No response-time SLA is promised. This project is in early public adoption; local checks are not a formal security certification.
+
+Preparação local de 2026-12-01: Next.js/eslint-config-next atualizados para 16.4.5 e jsPDF para 4.2.1. O ambiente publicado não foi alterado. Permanecem alertas transitivos e Zod 3 que exigem avaliação/migração dedicada; não há declaração de auditoria limpa. Os registros históricos de produção abaixo não foram revalidados nesta sessão. O detector local de segredos agora mostra somente nomes dos arquivos candidatos, sem imprimir seus valores.
+
 ## Modelo de ameaça
 
 Dados de perfil e treino, históricos, cargas, senhas de autenticação e conteúdo enviado à IA pertencem à conta autenticada. Ameaças principais: acesso cruzado por ID, edição de plano alheio, vazamento de chave, requisições entre origens, custos de IA por abuso, upload excessivo, resposta maliciosa do modelo e conflitos de sincronização que apagam dados.
